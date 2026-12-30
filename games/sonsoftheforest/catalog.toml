@@ -1,0 +1,111 @@
+# How Modwake reads the SOTF Mods API (https://sotf-mods.com/developers).
+# Public reads need no key. The site asks apps to stay under 300 requests
+# a minute and to link back to each mod page.
+#
+# Paths are JSON keys joined by dots ("category.name"); text with {braces}
+# is a template filled from the same item.
+
+id = "sotf-mods"
+name = "SOTF Mods"
+icon = "media/soft-mods.png"
+search_sort = "relevance"
+
+types = [
+  { id = "mod", name = "Mods" },
+  { id = "library", name = "Libraries" },
+]
+
+sorts = [
+  { id = "trending", name = "Trending" },
+  { id = "downloads", name = "Downloads" },
+  { id = "updated", name = "Recently updated" },
+  { id = "new", name = "Newest" },
+  { id = "rating", name = "Rating" },
+  { id = "follows", name = "Followers" },
+  { id = "name", name = "Name" },
+  { id = "relevance", name = "Relevance" },
+]
+
+[search]
+url = "https://sotf-mods.com/api/v2/mods"
+params = { game = "sotf" }
+text_param = "q"
+sort_param = "sort"
+type_param = "type"
+category_param = "category"
+page_param = "page"
+limit_param = "pageSize"
+max_limit = 100
+items = "items"
+total = "total"
+
+[search.fields]
+id = "id"
+slug = "slug"
+title = "name"
+description = "shortDescription"
+author = "userDisplayName"
+avatar = "userAvatarUrl"
+icon = "thumbnail.url"
+image = "thumbnail.url"
+downloads = "downloads"
+follows = "followers"
+updated = "lastReleasedAt"
+type = "kind"
+categories = ["category.name"]
+url = "https://sotf-mods.com{canonicalPath}"
+
+[categories]
+url = "https://sotf-mods.com/api/v2/categories"
+items = "items"
+id = "slug"
+name = "name"
+type = "kind"
+
+[project]
+url = "https://sotf-mods.com/api/v2/mods/{id}"
+body = "descriptionHtml"
+gallery = "gallery"
+gallery_url = "url"
+gallery_title = "alt"
+license = "license"
+published = "publishedAt"
+member_name = "author.displayName"
+member_avatar = "author.avatarUrl"
+links = [
+  { label = "Source", url = "sourceUrl" },
+  { label = "Mod page", url = "https://sotf-mods.com{canonicalPath}" },
+]
+
+# The detail has the tags too.
+[project.fields]
+id = "id"
+slug = "slug"
+title = "name"
+description = "shortDescription"
+author = "author.displayName"
+avatar = "author.avatarUrl"
+icon = "thumbnail.url"
+image = "thumbnail.url"
+created = "publishedAt"
+downloads = "downloads"
+follows = "followers"
+updated = "lastReleasedAt"
+type = "kind"
+categories = ["category.name", "tags.name"]
+url = "https://sotf-mods.com{canonicalPath}"
+
+[versions]
+url = "https://sotf-mods.com/api/v2/mods/{id}/versions"
+items = "items"
+id = "id"
+number = "version"
+changelog = "changelogHtml"
+published = "publishedAt"
+downloads = "downloadsCount"
+channel = "channel"
+file_name = "fileName"
+size = "fileSize"
+sha256 = "sha256"
+# Answers with a redirect to the file.
+download = "https://sotf-mods.com{downloadPath}"

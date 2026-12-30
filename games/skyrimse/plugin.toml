@@ -1,0 +1,137 @@
+schema = 1
+
+[game]
+id = "skyrimse"
+name = "Skyrim Special Edition"
+short_name = "sse"
+publisher = "Bethesda Softworks"
+category = "RPG"
+author = "Modwake"
+version = "0.1.0"
+
+[stores]
+steam = "489830"
+gog = "1711230643"
+epic = "ac82db5035584c7f8a2c548d98c86b2c"
+nexus = "skyrimspecialedition"
+
+[launch]
+executable = "SkyrimSE.exe"
+required_files = ["SkyrimSE.exe", "Data/Skyrim.esm"]
+
+[[launch.alternatives]]
+id = "skse64"
+name = "SKSE64"
+executable = "skse64_loader.exe"
+prefer_if_exists = true
+
+# Each store keeps its own settings folder.
+[[paths]]
+id = "appdata_sse"
+candidates = [
+  "{local_appdata}/Skyrim Special Edition",
+  "{local_appdata}/Skyrim Special Edition GOG",
+  "{local_appdata}/Skyrim Special Edition EPIC",
+]
+stores = { gog = "{local_appdata}/Skyrim Special Edition GOG", epic = "{local_appdata}/Skyrim Special Edition EPIC" }
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 489830.
+logo_position = { pinned_position = "CenterCenter", width_pct = 33, height_pct = 44 }
+
+[mods]
+directory = "Data"
+layout = "merge"
+conflicts = "priority"
+installers = ["fomod"]
+
+# Checked top to bottom; the first match wins.
+
+[[mod_types]]
+id = "skse64"
+name = "SKSE64"
+color = "accent"
+detect = ["**/skse64_loader.exe"]
+root = "parent_of_match"
+install_to = "{game}"
+
+# Files that go next to SkyrimSE.exe: ENB, and the second part of SSE
+# Engine Fixes.
+[[mod_types]]
+id = "root"
+name = "Game folder"
+color = "warning"
+detect = ["**/{d3d11,d3dcompiler_46e,d3dx9_42,dinput8,dxgi}.dll"]
+root = "parent_of_match"
+install_to = "{game}"
+
+[[mod_types]]
+id = "data"
+detect = [
+  "**/*.{esp,esm,esl,bsa}",
+  "**/{Meshes,Textures,Scripts,Interface,SKSE,Sound,Music,Seq,Strings,LODSettings,Grass,Video,ShadersFX,DialogueViews,CalienteTools,Nemesis_Engine,DynDOLOD,MCM}/**",
+]
+root = "find_data_root"
+install_to = "{game}/Data"
+
+[plugins]
+provider = "bethesda"
+extensions = ["esm", "esp", "esl"]
+list_file = "{appdata_sse}/plugins.txt"
+active_prefix = "*"
+max_full = 254
+max_light = 4096
+check_masters = true
+# Creation Club content, listed by the game.
+implicit_file = "{game}/Skyrim.ccc"
+# The game always loads these, in this order.
+implicit = [
+  "Skyrim.esm",
+  "Update.esm",
+  "Dawnguard.esm",
+  "HearthFires.esm",
+  "Dragonborn.esm",
+  "ccBGSSSE001-Fish.esm",
+  "ccQDRSSE001-SurvivalMode.esl",
+  "ccBGSSSE037-Curios.esl",
+  "ccBGSSSE025-AdvDSGS.esm",
+  "_ResourcePack.esl",
+]
+
+[plugins.sort]
+provider = "loot"
+mode = "suggest"
+game = "SkyrimSE"
+masterlist = "https://raw.githubusercontent.com/loot/skyrimse/v0.29/masterlist.yaml"
+prelude = "https://raw.githubusercontent.com/loot/prelude/v0.29/prelude.yaml"
+
+# Each game version needs its own SKSE64 build, so the user picks it.
+[[tools]]
+id = "skse64"
+name = "SKSE64"
+description = "Skyrim Script Extender. Many mods need it. Pick the build made for your game version."
+url = "https://skse.silverlock.org"
+path = "{game}/skse64_loader.exe"
+launchable = true
+recommended = true
+projects = { nexus = "30379" }
+
+[script]
+entry = "main.rhai"
+
+[events]
+on_before_launch = [
+  { action = "check_plugins" },
+  { script = "check_skse" },
+]
+
+[permissions]
+read = ["{game}"]
+write = []
+net = ["raw.githubusercontent.com"]
+exec = []

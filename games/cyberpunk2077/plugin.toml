@@ -1,0 +1,212 @@
+schema = 1
+
+[game]
+id = "cyberpunk2077"
+name = "Cyberpunk 2077"
+short_name = "cp77"
+publisher = "CD PROJEKT RED"
+category = "RPG"
+author = "Modwake"
+version = "0.1.0"
+
+[stores]
+steam = "1091500"
+gog = "1423049311"
+nexus = "cyberpunk2077"
+curseforge = "cyberpunk-2077"
+
+[launch]
+executable = "bin/x64/Cyberpunk2077.exe"
+required_files = ["bin/x64/Cyberpunk2077.exe", "archive/pc/content"]
+
+# REDmods load only with -modded.
+[[launch.alternatives]]
+id = "redmod"
+name = "With REDmods"
+executable = "bin/x64/Cyberpunk2077.exe"
+args = ["-modded"]
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 1091500.
+logo_position = { pinned_position = "BottomCenter", width_pct = 31.631133954793142, height_pct = 99.68523781140851 }
+
+[mods]
+directory = "archive/pc/mod"
+layout = "merge"
+conflicts = "priority"
+extensions = ["archive", "xl"]
+installers = ["fomod"]
+
+[[mods.file_types]]
+name = "Cyberpunk 2077 archives"
+extensions = ["archive", "xl"]
+
+# Checked top to bottom; the first match wins.
+
+# Most mods come with the game's own folders.
+[[mod_types]]
+id = "game"
+detect = ["**/{archive,bin,r6,red4ext,engine,mods}/**"]
+root = "find_data_root"
+install_to = "{game}"
+
+[[mod_types]]
+id = "redmod"
+name = "REDmod"
+color = "danger"
+detect = ["**/info.json"]
+root = "parent_of_match"
+install_to = "{game}/mods/{mod}"
+
+[[mod_types]]
+id = "cet"
+name = "CET"
+color = "warning"
+detect = ["**/init.lua"]
+root = "parent_of_match"
+install_to = "{game}/bin/x64/plugins/cyber_engine_tweaks/mods/{mod}"
+
+[[mod_types]]
+id = "archive"
+name = "Archive"
+color = "accent"
+detect = ["**/*.{archive,xl}"]
+root = "parent_of_match"
+install_to = "{game}/archive/pc/mod"
+
+[[mod_types]]
+id = "redscript"
+name = "redscript"
+color = "success"
+detect = ["**/*.reds"]
+root = "parent_of_match"
+install_to = "{game}/r6/scripts/{mod}"
+
+[[mod_types]]
+id = "tweak"
+name = "TweakXL"
+color = "success"
+detect = ["**/*.{tweak,yaml,yml}"]
+root = "parent_of_match"
+install_to = "{game}/r6/tweaks/{mod}"
+
+# The frameworks other mods are built on. They follow the game's version, so
+# none is downloaded until the user asks for it.
+
+[[tools]]
+id = "cet"
+name = "Cyber Engine Tweaks"
+description = "Runs Lua mods and adds an in-game console."
+version = "1.40.0"
+url = "https://github.com/maximegmd/CyberEngineTweaks"
+path = "{game}/bin/x64/plugins/cyber_engine_tweaks.asi"
+recommended = true
+projects = { nexus = "107" }
+
+[tools.download]
+url = "https://github.com/maximegmd/CyberEngineTweaks/releases/download/v1.40.0/cet_1_40_0.zip"
+sha256 = "cc0c504e3c8ec3f02e2a16ce26fd5d44f5cae4d62602bff3404257062d92da48"
+mod_type = "game"
+auto = false
+
+[[tools]]
+id = "red4ext"
+name = "RED4ext"
+description = "Loads native plugins, such as ArchiveXL and TweakXL."
+version = "1.32.3"
+url = "https://github.com/wopss/RED4ext"
+path = "{game}/red4ext/RED4ext.dll"
+recommended = true
+projects = { nexus = "2380" }
+
+[tools.download]
+url = "https://github.com/wopss/RED4ext/releases/download/v1.32.3/red4ext-1.32.3.zip"
+sha256 = "44cd672f640401f8b8af09266f87f30ccf22a4983bac1a4651aa3b88dbb29165"
+mod_type = "game"
+auto = false
+
+[[tools]]
+id = "redscript"
+name = "redscript"
+description = "Compiles script mods when the game starts."
+version = "1.0.6"
+url = "https://github.com/jac3km4/redscript"
+path = "{game}/engine/tools/scc.exe"
+recommended = true
+projects = { nexus = "1511" }
+
+[tools.download]
+url = "https://github.com/jac3km4/redscript/releases/download/v1.0.6/redscript-v1.0.6-windows.zip"
+sha256 = "925c1dc580420f7478cc3019f513d451cc0329d34e673569ecd47667fbb060c5"
+mod_type = "game"
+auto = false
+
+[[tools]]
+id = "archivexl"
+name = "ArchiveXL"
+description = "Adds new items and assets. Needs RED4ext."
+version = "1.29.6"
+url = "https://github.com/psiberx/cp2077-archive-xl"
+path = "{game}/red4ext/plugins/ArchiveXL/ArchiveXL.dll"
+recommended = true
+projects = { nexus = "4198" }
+
+[tools.download]
+url = "https://github.com/psiberx/cp2077-archive-xl/releases/download/v1.29.6/ArchiveXL-1.29.6.zip"
+sha256 = "46bace11f6d6401c7c1885a9f2863e8fda827fda511b6ffca5195e038adeca48"
+mod_type = "game"
+auto = false
+
+[[tools]]
+id = "tweakxl"
+name = "TweakXL"
+description = "Changes the game's data. Needs RED4ext."
+version = "1.13.2"
+url = "https://github.com/psiberx/cp2077-tweak-xl"
+path = "{game}/red4ext/plugins/TweakXL/TweakXL.dll"
+recommended = true
+projects = { nexus = "4197" }
+
+[tools.download]
+url = "https://github.com/psiberx/cp2077-tweak-xl/releases/download/v1.13.2/TweakXL-1.13.2.zip"
+sha256 = "91c6ca3d1b1394380c20fcd80c36cee046f7a782ef4a10da8da7f5df85beba3d"
+mod_type = "game"
+auto = false
+
+[[tools]]
+id = "codeware"
+name = "Codeware"
+description = "A library many script mods use. Needs RED4ext and redscript."
+version = "1.23.1"
+url = "https://github.com/psiberx/cp2077-codeware"
+path = "{game}/red4ext/plugins/Codeware/Codeware.dll"
+recommended = true
+projects = { nexus = "7780" }
+
+[tools.download]
+url = "https://github.com/psiberx/cp2077-codeware/releases/download/v1.23.1/Codeware-1.23.1.zip"
+sha256 = "b8bb039854c22dfa964f347b743a17652e9506fc3e8601df1fe3c6e08d4e28bf"
+mod_type = "game"
+auto = false
+
+# REDmod comes with the game's free DLC. It prepares the mods in the mods
+# folder and has to run after every change.
+[[tools]]
+id = "redmod"
+name = "REDmod"
+description = "Prepares REDmods. Run it after adding or removing one, then play with REDmods."
+url = "https://www.cyberpunk.net/en/modding-support"
+path = "{game}/tools/redmod/bin/redMod.exe"
+args = ["deploy", "-root={game}"]
+launchable = true
+
+[permissions]
+read = ["{game}"]
+write = []
+net = ["github.com"]
+exec = []

@@ -1,0 +1,58 @@
+schema = 1
+
+[game]
+id = "dontstarvetogether"
+name = "Don't Starve Together"
+short_name = "dst"
+publisher = "Klei Entertainment"
+category = "Survival"
+author = "Modwake"
+version = "0.1.0"
+steam_app_id = "322330"
+
+[stores]
+workshop = true
+nexus = "dontstarvetogether"
+
+[launch]
+executable = "bin/dontstarve_steam.exe"
+required_files = ["bin/dontstarve_steam.exe"]
+args = []
+via_steam = true
+
+[mods]
+directory = "mods"
+layout = "folder"
+extensions = []
+# Files of the game, not mods.
+ignore = ["*.lua", "*.txt"]
+
+[mods.metadata]
+file = "modinfo.lua"
+format = "lua"
+fields = { name = "name", version = "version", author = "author", description = "description", icon = "icon" }
+
+[media]
+icon = "media/icon.ico"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+logo_position = "BottomLeft"
+
+[script]
+entry = "main.rhai"
+
+[permissions]
+fs_read = ["{mod}"]
+fs_write = []
+net = []
+exec = ["ktech"]
+
+[[tools]]
+id = "ktech"
+name = "ktech"
+description = "Converts Klei .tex textures to PNG."
+path = "tools/ktools/ktech.exe"
+launchable = false
+sha256 = "1510b759892850a8242e1944d8fedfc9052b0ae3de0a684bebda7c87cf040e53"

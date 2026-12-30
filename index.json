@@ -1,0 +1,969 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "id": "baldursgate3",
+      "name": "Baldur's Gate 3",
+      "version": "0.1.0",
+      "publisher": "Larian Studios",
+      "category": "RPG",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "1086940",
+        "epic": null,
+        "gog": "1456460669",
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "bin/bg3.exe",
+        "Data"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "docs/en.md",
+          "sha256": "8d6b9f514eafe239f7372a683998de056894cf51d34ba6f9f3bd448e64b72f6a",
+          "size": 1168
+        },
+        {
+          "path": "docs/es.md",
+          "sha256": "2a549d669fd47bc82f46c84db7d2ec36e78e44e631e0671a78beb29f2d021fb1",
+          "size": 1252
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "6418dba310c79992fbde924a54319effb3a8890db0c75bfa353a45a203867dc7",
+          "size": 342486
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "70f099749ece31e4ff2d017cbfafc47fd8cbe52e23eb26daec8dde4549576ccb",
+          "size": 50671
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "9ead01c6bd06387aa0413e91f5042c509c73b8b23fac51e1c6bc496be810c93d",
+          "size": 972
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "1105d8a101e4f9c34194eed69bbd055529337cf9d5cfe90399f38ebb2e2a1f4f",
+          "size": 66971
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "b9e651597eed8c36d0546fd1bc9b6f84e9ddd6ce08dff990f7d298b7de8594d8",
+          "size": 184065
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "2365cd4b30361ea92476de44978bc319a77a41b0f28490db51e86d1b92f7a30d",
+          "size": 2901
+        }
+      ]
+    },
+    {
+      "id": "cyberpunk2077",
+      "name": "Cyberpunk 2077",
+      "version": "0.1.0",
+      "publisher": "CD PROJEKT RED",
+      "category": "RPG",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "1091500",
+        "epic": null,
+        "gog": "1423049311",
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "bin/x64/Cyberpunk2077.exe",
+        "archive/pc/content"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "docs/en.md",
+          "sha256": "dbc12980b3d5d485933cf3eda9fb4e3cef67484307eb65d2405c6b77e4b55541",
+          "size": 1361
+        },
+        {
+          "path": "docs/es.md",
+          "sha256": "82a7bd6e015fe40de1a8e3b74b79ca38e5d2fa480295eb8d4d966e052f77adcf",
+          "size": 1463
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "44c73149490ecf4e211e1d7698e457a9694999d5f9b6ffec136a87c2b720b98b",
+          "size": 222935
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "b93e64874b844e41a3269e9be00c9fad8037e8a79d00535a8344542bd02c81e6",
+          "size": 36149
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "e38fa4043119aeb5190a1088c631f237581f649653431b82e086611b6fceea1b",
+          "size": 1243
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "e49a7519801bc42c093b419774a750fe758d0eeeb82f58966448320a72e57a11",
+          "size": 59559
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "c8a7a808152e9ea52bef77dac4f7009b5d954b5d8f480918f4157cfa870fafce",
+          "size": 83453
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "b48a27e47ec73b29ec36185b5efd481072eda9efc751ea13cf92fadb3e05bb0a",
+          "size": 5670
+        }
+      ]
+    },
+    {
+      "id": "dontstarvetogether",
+      "name": "Don't Starve Together",
+      "version": "0.1.0",
+      "publisher": "Klei Entertainment",
+      "category": "Survival",
+      "icon": "media/icon.ico",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "322330",
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "bin/dontstarve_steam.exe"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "main.rhai",
+          "sha256": "1e94f018b5494c0df208cb1a8ec0bdcb947dff66d027a1b0bf38eb8fcb3d2873",
+          "size": 493
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "ed7efaf832118feb5cfa21ebadb296b7eeb5206bdbe21d8bfe30c2092ed1f796",
+          "size": 261988
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "4b07aa0a499c1fff7dc1f21dac250ba4edd5699f8952683721e97ea72332c659",
+          "size": 60570
+        },
+        {
+          "path": "media/icon.ico",
+          "sha256": "1ef2a1107836da9e563147f6ba0951845bd847aa50a2bec7a07a379b7c96fed3",
+          "size": 562718
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "fe0e2c652ebd23397dcb636ee2af30987212683740350840f27d888b68f74e55",
+          "size": 62123
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "3cbcaf1bd9efa9c6da59dd96e1d44b723464e189afd7344735440a23dc9a1640",
+          "size": 60797
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "4393738721e23a333d455bd4b09aaa60653d1c8556c85072088333ca792d8e59",
+          "size": 1226
+        },
+        {
+          "path": "tools/ktools/coder.xml",
+          "sha256": "4dd9994a35c8f575bade7e08131296c1d292c4639b3872bb34773a70e7d8d545",
+          "size": 842
+        },
+        {
+          "path": "tools/ktools/colors.xml",
+          "sha256": "d2300ed6b3c048d24bb407c650071862d06233959b6b738521674c3e76330144",
+          "size": 1383
+        },
+        {
+          "path": "tools/ktools/CORE_RL_bzlib_.dll",
+          "sha256": "e0d96177bf6d87812d3bb5bd4fa1c0c3d9227d4ad61b198c09aecad9ea4ec7a1",
+          "size": 56832
+        },
+        {
+          "path": "tools/ktools/CORE_RL_glib_.dll",
+          "sha256": "a0e01945e605c57a8827fab0d8b876a722d2da5b505bd8f249925ba2c5b08507",
+          "size": 1970176
+        },
+        {
+          "path": "tools/ktools/CORE_RL_lcms_.dll",
+          "sha256": "5d012720b416aec128d776bc114be4b8c5b7be534412fcbd61e0db7b702b2d2c",
+          "size": 251904
+        },
+        {
+          "path": "tools/ktools/CORE_RL_lqr_.dll",
+          "sha256": "9b08172ea655b665a5433f6839141b7df798b592d2cacd09aa10dd5f4288f483",
+          "size": 47104
+        },
+        {
+          "path": "tools/ktools/CORE_RL_Magick++_.dll",
+          "sha256": "e30fd64e11231d6cb655043f58d20a7e6dd7aee86cff0a0d074adbb25349bf46",
+          "size": 487936
+        },
+        {
+          "path": "tools/ktools/CORE_RL_magick_.dll",
+          "sha256": "b31bd279975c89d17ee63adc665ed2c373e4c65f55f2bc48bdf94dcda280b8c1",
+          "size": 1524736
+        },
+        {
+          "path": "tools/ktools/CORE_RL_png_.dll",
+          "sha256": "4f3c518cc1d788a6eed1e54d124e0fe2d0b7bcd36b3b198bfff711e0c68c0757",
+          "size": 156672
+        },
+        {
+          "path": "tools/ktools/CORE_RL_ttf_.dll",
+          "sha256": "8a7c8a84076f6243946478549508e8c7ddfc15b19f2ccfcd7ded3c1750bc9f2b",
+          "size": 480256
+        },
+        {
+          "path": "tools/ktools/CORE_RL_wand_.dll",
+          "sha256": "9d256ce39306085ae317668f2f7474a628a62c397676364c686470df19f55844",
+          "size": 695808
+        },
+        {
+          "path": "tools/ktools/CORE_RL_zlib_.dll",
+          "sha256": "3efde28f1783a646a43c491df8dbd51f677de7d1f92fcab078acf9a706739b57",
+          "size": 68608
+        },
+        {
+          "path": "tools/ktools/IM_MOD_RL_png_.dll",
+          "sha256": "f24b768a2f45c97d41335b2d431932b45f1e87e578bbc83bfae65cc699b08060",
+          "size": 133120
+        },
+        {
+          "path": "tools/ktools/IM_MOD_RL_rgb_.dll",
+          "sha256": "ba718d34750e7905ded10b936cd928506a69cdbabb21efef0a26c92a6ed572a2",
+          "size": 21504
+        },
+        {
+          "path": "tools/ktools/IM_MOD_RL_xc_.dll",
+          "sha256": "5a48249193f5663ad2888344fade2b58f02d8325dd6d8501e109de457e765933",
+          "size": 9216
+        },
+        {
+          "path": "tools/ktools/krane.exe",
+          "sha256": "9a8c972bc56c5093394a801d9fdf7cff9689335c739247b984600a766ebac71e",
+          "size": 285184
+        },
+        {
+          "path": "tools/ktools/ktech.exe",
+          "sha256": "1510b759892850a8242e1944d8fedfc9052b0ae3de0a684bebda7c87cf040e53",
+          "size": 309248
+        },
+        {
+          "path": "tools/ktools/modicon.tex",
+          "sha256": "3e6839dbfd7ba0a9566ec71e99e313390c1a0e788836ec01ca3707cd74b3aa26",
+          "size": 87506
+        }
+      ]
+    },
+    {
+      "id": "fallout4",
+      "name": "Fallout 4",
+      "version": "0.1.0",
+      "publisher": "Bethesda Game Studios",
+      "category": "RPG",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "377160",
+        "epic": "61d52ce4d09d41e48800c22784d13ae8",
+        "gog": "1998527297",
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "Fallout4.exe",
+        "Data/Fallout4.esm"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "docs/en.md",
+          "sha256": "85b3a3424f3d41917c1bda49015abba6c578acfcdf96600facdfc7e714c2b2c0",
+          "size": 1268
+        },
+        {
+          "path": "docs/es.md",
+          "sha256": "72e58bb0114763fd3e3e947a51a2983382412f8c70124f039807df7dfcb679dc",
+          "size": 1363
+        },
+        {
+          "path": "main.rhai",
+          "sha256": "e9d75f0793bd0f09982c5a27af66b3331398666ceb0d16248b1287f34302c47e",
+          "size": 590
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "22e8ed7461daafd20f806c23d4264b8d38decb603d31d1a404d6e2bbab459238",
+          "size": 425356
+        },
+        {
+          "path": "media/game.ico",
+          "sha256": "fc755abb574a85e0e89d21090dc8f8689417c3aa998003071c98df2fdeb31dde",
+          "size": 32038
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "62294cede18c00c98164abc5dd6eaa53febf9c29607b2956fbf17c90291b227c",
+          "size": 37082
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "f6e2a84d8962cc65337fc67c08ffc68228b879faf725723fca46c22696888d5e",
+          "size": 1520
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "3581acf1fdb98ab78ca3431171daa6e408d8ea63b35c4db095e781ed9dfa505d",
+          "size": 48173
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "d87c614c985b6f5a17d68cdb0644db10961fbe66a257d3e2e70ff4dd0e0ef3be",
+          "size": 24467
+        },
+        {
+          "path": "media/modicon - copia.svg",
+          "sha256": "ba9ac602984f5714d17dbb08b4817a9ed3ba846e45dd0a6a71be53a7b1043ef1",
+          "size": 3967
+        },
+        {
+          "path": "media/modicon.svg",
+          "sha256": "ba9ac602984f5714d17dbb08b4817a9ed3ba846e45dd0a6a71be53a7b1043ef1",
+          "size": 3967
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "b59acb10e5dca7f02506eda4c1bd9d09bad7dcab04e6e37cd86b920359ccede4",
+          "size": 3364
+        }
+      ]
+    },
+    {
+      "id": "left4dead2",
+      "name": "Left 4 Dead 2",
+      "version": "0.1.0",
+      "publisher": "Valve",
+      "category": "Shooter",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "550",
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "left4dead2.exe",
+        "left4dead2/gameinfo.txt"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "media/banner.jpg",
+          "sha256": "b9d8bc979ed7d8eda4525f5e9745c4f0c15341ed4257b4fc0e1e624328254e4d",
+          "size": 285912
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "c9eb41b26bfc9f849ba5c0408d28cfe81a36616079b2a4d1a191521925d8173a",
+          "size": 39230
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "2e6ae21ca613780b36026fbdd522065f34c7575d4cedf6a264104e646dda311d",
+          "size": 1370
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "04919b8c50db9111734293e004aadbf57317901954c6f1380327e40b30451792",
+          "size": 70992
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "72ac415b52b933a607a406a4623d2d9d34bef35dbc4405411c8ed023a776cc27",
+          "size": 57709
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "58a76a39d3444c5922099acd271d875ec6a45e6653326c8b740395fcf3140909",
+          "size": 1647
+        }
+      ]
+    },
+    {
+      "id": "lethalcompany",
+      "name": "Lethal Company",
+      "version": "0.1.1",
+      "publisher": "Zeekerss",
+      "category": "Horror",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "1966720",
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "Lethal Company.exe",
+        "Lethal Company_Data"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "catalog.toml",
+          "sha256": "aa5444bc185db18e3557684fbdd32c4bfc814bf7f62165117a5d0c201fc2861e",
+          "size": 1894
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "ffe270fec6a43f05e053b4efd181c4c20ab217029b2c5407baad6ea1b9fb28b6",
+          "size": 194720
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "f96e4126ced620e55fa732b3055b3ab104601b9f58dd0f7e7760193305748673",
+          "size": 62939
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "0a9dfa9fd2b168fa720f6753ae218456f2da98dcfba59ebe3745d0c7611fac5a",
+          "size": 908
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "81c397fc4575e4efc2ff47a169eed97eeccecf7b986575cabb3566363c781882",
+          "size": 54322
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "08ea3656447f41a1dff1cbf601ae806526eda17d0802354eb35749eac224d0fb",
+          "size": 5629
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "5f2e8e3f286e19863ef24d33850f3e66e57b72d067b70aa68180f77abe1b9a23",
+          "size": 2281
+        }
+      ]
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "version": "0.1.0",
+      "publisher": "Mojang Studios",
+      "category": "Sandbox",
+      "icon": "media/game.ico",
+      "cover": "media/library.webp",
+      "stores": {
+        "steam": null,
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": [
+          "{appdata}/.minecraft"
+        ]
+      },
+      "required_files": [
+        "launcher_profiles.json"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "docs/en.md",
+          "sha256": "66c1499c7d3bab5a3f86c110d8e8fa650e8f8175a53ae855a2f43d0733c292f3",
+          "size": 1373
+        },
+        {
+          "path": "docs/es.md",
+          "sha256": "577432933195612da3f67ef3aecb789edf65a085a925edc5b6a17b3b8ccbe573",
+          "size": 1424
+        },
+        {
+          "path": "media/game.ico",
+          "sha256": "a16c19963f5be316fef8533770907779f6e4abdb2a18121157712cf7cb7ba408",
+          "size": 370070
+        },
+        {
+          "path": "media/header.webp",
+          "sha256": "b23abf46d9abfb2cee94d171fd57b4c10568a4021f0c923a2c7faff4b02f9709",
+          "size": 18932
+        },
+        {
+          "path": "media/hero.webp",
+          "sha256": "8fb4242044400b448297dad108099a16c97853fab387fe4cfaf822ebe41c9dd1",
+          "size": 71820
+        },
+        {
+          "path": "media/icon.webp",
+          "sha256": "416b9f2e003d4b7d6d99ee4fbcabcfec27cef5cf085a515cc612d57c7f43e727",
+          "size": 832
+        },
+        {
+          "path": "media/library.webp",
+          "sha256": "be1aed7628865dbc27d32dd87c1098129498c27b9b909c0b55c96d520649fd04",
+          "size": 20136
+        },
+        {
+          "path": "media/logo.webp",
+          "sha256": "085106449d6e0b0a09bda87cf5d42aeb890e02d00ec4fb5d6f4eeba95bc65cb0",
+          "size": 8018
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "b08a134ce36615cf438e3d79ca0736c987f5a1c5d3885cf8cba58482de2fc6c5",
+          "size": 14241
+        }
+      ]
+    },
+    {
+      "id": "peak",
+      "name": "PEAK",
+      "version": "0.1.1",
+      "publisher": "Landfall",
+      "category": "Adventure",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "3527290",
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "PEAK.exe",
+        "PEAK_Data"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "catalog.toml",
+          "sha256": "57457e170372adba255e515d6ff3e3f9c8e117311cf3000023bcde904ff4e8e4",
+          "size": 1836
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "2e00e5b77ab28d3037fe44f00d1ad31b4eac1badccc807d9062f4523b4d66a49",
+          "size": 351659
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "30f2047266f77dbb0e8be0f17bc1048a65603fc18f47cb953f843f425ff26abd",
+          "size": 39190
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "a4ba87bbb2ee9cba38214ba2c9130281cc9cff9b0bc8c656594ef6684d2a5581",
+          "size": 733
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "8edf3196e3c0d6919b66edb7b0805b3e504252615b37990afbece52b8670091b",
+          "size": 55770
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "40373fba7c2629e9309272954e6c9d7a2a73465b52eb46eaa13570c4cb07699f",
+          "size": 20554
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "95e4925ce8b3f571cd8a695300a3422858650f1c48b49011a9a2080b1a1885b1",
+          "size": 2239
+        }
+      ]
+    },
+    {
+      "id": "repo",
+      "name": "R.E.P.O.",
+      "version": "0.1.1",
+      "publisher": "semiwork",
+      "category": "Horror",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "3241660",
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "REPO.exe",
+        "REPO_Data"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "catalog.toml",
+          "sha256": "bc00342957ffa837114ce0ac61a73bf43645dac55277a599b794c4b00147b5a2",
+          "size": 1836
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "d5f5a8c923828e6291d32c3df32b77f44604852e6c6ec6257410a54bf3a5e50b",
+          "size": 335211
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "2babe31dd68a4bfcc463ca3fbc4368088b7e93fa0f95f197fb1ae138f3b41b66",
+          "size": 38118
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "aa1b6152a256296f227c0b76586300b67ab62db4d57371fc9b6392bc9d2c232d",
+          "size": 781
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "fd16129ea9ae368191dd89cf7a79e8afdd4aab86b48802188e36da284b0fa7d6",
+          "size": 49082
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "a7f3688661c1b5f90f55ff4431a658795331779fe73a7fdb2f7ba75aa5db6409",
+          "size": 100349
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "370390a56c8b07f0362450e31080676a0e83b13b3cd42cc9d06763896ec3567a",
+          "size": 2206
+        }
+      ]
+    },
+    {
+      "id": "skyrimse",
+      "name": "Skyrim Special Edition",
+      "version": "0.1.0",
+      "publisher": "Bethesda Softworks",
+      "category": "RPG",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "489830",
+        "epic": "ac82db5035584c7f8a2c548d98c86b2c",
+        "gog": "1711230643",
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "SkyrimSE.exe",
+        "Data/Skyrim.esm"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "docs/en.md",
+          "sha256": "c6c737d723e5071a39943293b0067c70f6c8324cd40555ba9784e8cdd24528c6",
+          "size": 1484
+        },
+        {
+          "path": "docs/es.md",
+          "sha256": "0cc8d4422e9aee2d688c7fe7a8de822c5bcea1924c747287e8bc01eac4c18813",
+          "size": 1574
+        },
+        {
+          "path": "main.rhai",
+          "sha256": "997da0a386107cae6f0092e5c8fa12443e3cc1e27bc22e85a607ad38ba4d955c",
+          "size": 527
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "0d6ab669fa44b100f6d06e85cb407a664de5d214ea61539ff4dcaf6a84d92da6",
+          "size": 318391
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "160aaf40eddb413b83b1da78c846b4d66b5123eee1d7e43e287bcfa0bf3584d9",
+          "size": 32023
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "d000efaeb38e8b6081095b633e5c9d357c0c6b317b7c7be06286270e147d5e40",
+          "size": 875
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "021d4cd724b2c6ac85e8b13a1e87169f73c1995e0f0dafdad6a685172ab7247e",
+          "size": 44424
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "fb521103b0fbd47b4979d48f6065471fc95ce6168d78b3667f790789522cf662",
+          "size": 113769
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "b0af6d8493f565b93c8816b4de174f54ddff9ccbd4d26cd0e44518165865b6f5",
+          "size": 3312
+        }
+      ]
+    },
+    {
+      "id": "sonsoftheforest",
+      "name": "Sons Of The Forest",
+      "version": "0.1.0",
+      "publisher": "Endnight Games",
+      "category": "Survival",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "1326470",
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "SonsOfTheForest.exe",
+        "SonsOfTheForest_Data"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "catalog.toml",
+          "sha256": "40b2b3badaf55de0b63458696efc9241e564eade564acd1ad6f7b8d2a6aa09cc",
+          "size": 2738
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "895f404f16d914c8334ac5cb424da0d74b8d4a11828617b51d37dcb0cd918d0a",
+          "size": 140036
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "a8663074011ef5c21013355274ab369c41eada9012a3c06a21dd4928b101df4b",
+          "size": 27444
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "21f2bcaac6df06b82f51827a2edd8e84b76ae3f75f8f462966d1ac649a5d6cc5",
+          "size": 1460
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "f61636af6d4ecdcf4bdb3c93b8fc90cd83fe68da7813fe1a8b55fa2bbc8fbbaa",
+          "size": 102204
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "ad528bfb54ac1ed297ea968a92f8dfafb10b94ec4d16e14fcc398b78a471b1c1",
+          "size": 54281
+        },
+        {
+          "path": "media/soft-mods.png",
+          "sha256": "0bfe5dc54cde1c190abb01f8fe320021f244ec16dc2c1085ce658d7fc055a548",
+          "size": 7676
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "9917749657666d9d009246c3f304fba092777e39393422c483cd0fe62d87829c",
+          "size": 2400
+        }
+      ]
+    },
+    {
+      "id": "stardewvalley",
+      "name": "Stardew Valley",
+      "version": "0.1.0",
+      "publisher": "ConcernedApe",
+      "category": "Simulation",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "413150",
+        "epic": null,
+        "gog": "1453375253",
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "Stardew Valley.exe",
+        "Content"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "media/banner.jpg",
+          "sha256": "a2fbe21c4563660f29db2120c3f96b13aaf84ecfa056af1f8812169b035be23e",
+          "size": 249959
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "6f173dfb051a350dffdc1668b466b30b884ee2d080725c995fdbc89bcfd4565b",
+          "size": 58853
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "ff86f76c4a21f6ca5b327304d3dc6a89745f674eade5b018f8a7499813350b41",
+          "size": 1252
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "69a9212d13438eaad8b2a8a35e1e875c56592c2fb6fcd86f6d03d9179d3a45ab",
+          "size": 237088
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "eedc1998546e0c7442bcd7ac32c452283d4dcb8d14a8d47bfacba1d224f67f9d",
+          "size": 93533
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "c9a25ccebeb4cebf9e17085c333843fa4308a071f6ba20b912ac6350325dd54c",
+          "size": 2893
+        }
+      ]
+    },
+    {
+      "id": "thesims4",
+      "name": "The Sims 4",
+      "version": "0.1.0",
+      "publisher": "Electronic Arts",
+      "category": "Simulation",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "1222670",
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": [
+          "{program_files}/EA Games/The Sims 4",
+          "{program_files_x86}/Origin Games/The Sims 4"
+        ]
+      },
+      "required_files": [
+        "Game/Bin/TS4_x64.exe"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "docs/en.md",
+          "sha256": "43fefcda64985dd7adf6bc1d28df3240288fc61dbd11138c0369d5731add47e0",
+          "size": 1330
+        },
+        {
+          "path": "docs/es.md",
+          "sha256": "fd4eba6841ce052bdf0dbe98ee0824e6aaafaa98d7fcc65c0e0bea5b91fec489",
+          "size": 1468
+        },
+        {
+          "path": "main.rhai",
+          "sha256": "86097107a3a4bd5149845d94b9e298499d53f07c285487ef6ef327da2ea666ec",
+          "size": 845
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "138a430fb91b44576c34f35cb8129dfca193e16624892aefc922c1c700e6d2a7",
+          "size": 243726
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "ef031a9a593d63e9a178d252c71f9efba49dea67839f9df8147553a7eb34f92d",
+          "size": 56483
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "c7567f94ed6cef7e43e3cc9e396effa60b4713ee48273e9622e1bc3714833fd7",
+          "size": 1166
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "8122d5812009f96566805ef9e5ad458aafe047366a4e0d2fb4265d9b4422d731",
+          "size": 231193
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "525ee258a3994a80711379731e48867f27900c51264bd5dd45818d3d022f6436",
+          "size": 40308
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "1944f185daa0615be24f894ab4913a1758dce40d0f865fa4e54be71d4ebb40c5",
+          "size": 3768
+        }
+      ]
+    },
+    {
+      "id": "valheim",
+      "name": "Valheim",
+      "version": "0.1.1",
+      "publisher": "Iron Gate AB",
+      "category": "Survival",
+      "icon": "media/icon.jpg",
+      "cover": "media/library.jpg",
+      "stores": {
+        "steam": "892970",
+        "epic": null,
+        "gog": null,
+        "ubisoft": null,
+        "paths": []
+      },
+      "required_files": [
+        "valheim.exe",
+        "valheim_Data"
+      ],
+      "platforms": [],
+      "files": [
+        {
+          "path": "catalog.toml",
+          "sha256": "56b8a82c263c8958ed11e408d5af65eb5a191f79184ae80ae991d630909e39a7",
+          "size": 1850
+        },
+        {
+          "path": "media/banner.jpg",
+          "sha256": "ba5136c17be4a8a23025df54d735bacd6fbd9a65baa95590875709e2e4bb7e41",
+          "size": 284110
+        },
+        {
+          "path": "media/header.jpg",
+          "sha256": "2b5f45436b19fc5ea91e168151381547141b6d7ae0bc63b211c2aee5f4f1a378",
+          "size": 46718
+        },
+        {
+          "path": "media/icon.jpg",
+          "sha256": "b9a3f5fe90d3df7c6ac13cae518cae7ccde50f6af749c1453e42a5d4754e263b",
+          "size": 1101
+        },
+        {
+          "path": "media/library.jpg",
+          "sha256": "dff6432d61fe3c7322d45a6b940769f80910995d0afbc63be7327628efe42b6c",
+          "size": 57775
+        },
+        {
+          "path": "media/logo.png",
+          "sha256": "b2d23198cc014e83f3750e7efe9da01a93159ff65cd7d8b35fecf3863e159551",
+          "size": 226030
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "6d757b721be2dd30b21997989551be95221f6a5853623b70ef7e8c8a90dc78e2",
+          "size": 2299
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+schema = 1
+
+[game]
+id = "baldursgate3"
+name = "Baldur's Gate 3"
+short_name = "bg3"
+publisher = "Larian Studios"
+category = "RPG"
+author = "Modwake"
+version = "0.1.0"
+
+[stores]
+steam = "1086940"
+gog = "1456460669"
+nexus = "baldursgate3"
+curseforge = "baldurs-gate-3"
+
+[launch]
+executable = "bin/bg3.exe"
+required_files = ["bin/bg3.exe", "Data"]
+
+[[launch.alternatives]]
+id = "dx11"
+name = "DirectX 11"
+executable = "bin/bg3_dx11.exe"
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 1086940.
+logo_position = { pinned_position = "CenterCenter", width_pct = 42.59539141078173, height_pct = 72.26394372050225 }
+
+[mods]
+directory = "{local_appdata}/Larian Studios/Baldur's Gate 3/Mods"
+layout = "merge"
+conflicts = "priority"
+extensions = ["pak"]
+installers = ["fomod"]
+exclude = ["**/info.json"]
+
+[[mods.file_types]]
+name = "Baldur's Gate 3 mods"
+extensions = ["pak"]
+
+# Checked top to bottom; the first match wins.
+
+[[mod_types]]
+id = "extender"
+name = "Script Extender"
+color = "accent"
+detect = ["**/DWrite.dll"]
+root = "parent_of_match"
+install_to = "{game}/bin"
+
+# Native mods bring the game's bin folder.
+[[mod_types]]
+id = "native"
+name = "Native"
+color = "warning"
+detect = ["**/bin/**"]
+root = "find_data_root"
+install_to = "{game}"
+
+# Flat: the game resets its mod list when it finds folders in Mods.
+[[mod_types]]
+id = "pak"
+name = "Pak"
+color = "success"
+detect = ["**/*.pak"]
+root = "parent_of_match"
+install_to = "{local_appdata}/Larian Studios/Baldur's Gate 3/Mods"
+
+[[mod_types]]
+id = "data"
+detect = ["**/Data/**"]
+root = "find_data_root"
+install_to = "{game}"
+
+[[mod_types]]
+id = "loose"
+name = "Loose files"
+detect = ["**/{Public,Generated,Mods}/**"]
+root = "find_data_root"
+install_to = "{game}/Data"
+
+[plugins]
+provider = "larian"
+extensions = ["pak"]
+data_dir = "{local_appdata}/Larian Studios/Baldur's Gate 3/Mods"
+list_file = "{local_appdata}/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/modsettings.lsx"
+check_masters = true
+
+[[tools]]
+id = "bg3se"
+name = "Script Extender"
+description = "Runs the scripts many mods are built on. It updates itself."
+version = "33"
+url = "https://github.com/Norbyte/bg3se"
+path = "{game}/bin/DWrite.dll"
+recommended = true
+projects = { nexus = "2172" }
+
+[tools.download]
+url = "https://github.com/Norbyte/bg3se/releases/download/v33/BG3SE-Updater-20261012.zip"
+sha256 = "edc6cf20d5ee4e2529390251fa5783cfd0f1f378650ecced3d5d7f39e6b47c8f"
+mod_type = "extender"
+auto = false
+
+[events]
+on_before_launch = [{ action = "check_plugins" }]
+
+[permissions]
+read = ["{game}", "{local_appdata}/Larian Studios/Baldur's Gate 3"]
+write = ["{local_appdata}/Larian Studios/Baldur's Gate 3/Mods", "{local_appdata}/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/modsettings.lsx"]
+net = ["github.com"]
+exec = []

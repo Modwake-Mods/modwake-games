@@ -1,0 +1,87 @@
+schema = 1
+
+[game]
+id = "stardewvalley"
+name = "Stardew Valley"
+short_name = "sdv"
+publisher = "ConcernedApe"
+category = "Simulation"
+author = "Modwake"
+version = "0.1.0"
+
+[stores]
+steam = "413150"
+gog = "1453375253"
+nexus = "stardewvalley"
+curseforge = "stardewvalley"
+
+[launch]
+executable = "Stardew Valley.exe"
+required_files = ["Stardew Valley.exe", "Content"]
+
+# Mods need SMAPI. When it is installed, Play starts the game through it.
+[[launch.alternatives]]
+id = "smapi"
+name = "SMAPI"
+executable = "StardewModdingAPI.exe"
+prefer_if_exists = true
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 413150.
+logo_position = { pinned_position = "BottomCenter", width_pct = 77.24037339556588, height_pct = 94.6805984326763 }
+
+[mods]
+directory = "Mods"
+layout = "folder"            # Mods/<mod>/...; SMAPI also finds mods in subfolders, so packs of several mods work
+conflicts = "priority"
+# Bundled with SMAPI: they are not user mods.
+ignore = ["ConsoleCommands", "SaveBackup", ".*"]
+
+[mods.metadata]
+file = "manifest.json"       # SMAPI manifest (JSON with comments allowed)
+format = "json"
+fields = { name = "Name", version = "Version", author = "Author", description = "Description", id = "UniqueID", requires = "Dependencies, ContentPackFor", requires_flag = "IsRequired" }
+# SMAPI mods name their pages ("UpdateKeys": ["Nexus:5098"]): Modwake uses
+# them to link each mod to its page and look for updates.
+update_keys = { field = "UpdateKeys", providers = { nexus = "Nexus:{id}" } }
+
+# SMAPI itself, downloaded as a tool (below). It is linked into the game
+# folder like any mod, so removing it leaves the game as it was.
+[[mod_types]]
+id = "smapi"
+name = "SMAPI"
+color = "accent"
+detect = ["StardewModdingAPI.exe"]
+install_to = "{game}"
+
+[[tools]]
+id = "smapi"
+name = "SMAPI"
+description = "The mod loader every Stardew Valley mod needs. Modwake downloads it and Play starts the game through it."
+version = "4.5.2"
+url = "https://smapi.io"
+path = "{game}/StardewModdingAPI.exe"
+launchable = true
+required = true
+projects = { nexus = "2400" }
+
+[tools.download]
+url = "https://github.com/Pathoschild/SMAPI/releases/download/4.5.2/SMAPI-4.5.2-installer.zip"
+sha256 = "dd01ddca7b566bfe0d3b3d2d03833496abc56c53da976241f2ab443f5484acc4"
+# The installer zip holds the files for every system; Windows' are in
+# install.dat. A single top folder of an archive is always dropped.
+extract = "internal/windows/install.dat"
+mod_type = "smapi"
+# SMAPI's installer does the same: SMAPI runs with the game's dependency list.
+copy = [["{game}/Stardew Valley.deps.json", "StardewModdingAPI.deps.json"]]
+
+[permissions]
+read = ["{game}"]
+write = []
+net = ["github.com"]
+exec = []

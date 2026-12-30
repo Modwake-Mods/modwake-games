@@ -1,0 +1,97 @@
+schema = 1
+
+[game]
+id = "repo"
+name = "R.E.P.O."
+short_name = "repo"
+publisher = "semiwork"
+category = "Horror"
+author = "Modwake"
+version = "0.1.1"
+
+[stores]
+steam = "3241660"
+nexus = "repo"
+
+[launch]
+executable = "REPO.exe"
+required_files = ["REPO.exe", "REPO_Data"]
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 3241660.
+logo_position = { pinned_position = "BottomLeft", width_pct = 90.10989010989012, height_pct = 100.0 }
+
+[mods]
+directory = "BepInEx/plugins"
+layout = "merge"
+conflicts = "priority"
+extensions = ["dll"]
+# Every Thunderstore package brings these. They are not for the game.
+exclude = ["manifest.json", "icon.png", "README.md", "CHANGELOG.md", "LICENSE*"]
+
+[[mods.file_types]]
+name = "BepInEx plugins"
+extensions = ["dll"]
+
+[mods.metadata]
+file = "manifest.json"
+format = "json"
+fields = { name = "name", version = "version_number", description = "description" }
+
+# Checked top to bottom; the first match wins.
+
+[[mod_types]]
+id = "loader"
+name = "BepInEx"
+color = "accent"
+detect = ["**/winhttp.dll"]
+root = "parent_of_match"
+install_to = "{game}"
+
+[[mod_types]]
+id = "game"
+detect = ["**/BepInEx/**"]
+root = "find_data_root"
+install_to = "{game}"
+
+[[mod_types]]
+id = "bepinex"
+detect = ["**/{plugins,patchers,config,core,monomod}/**"]
+root = "find_data_root"
+install_to = "{game}/BepInEx"
+
+[[mod_types]]
+id = "plugin"
+detect = ["**/*.dll"]
+root = "as_is"
+install_to = "{game}/BepInEx/plugins/{mod}"
+
+[[tools]]
+id = "bepinexpack"
+name = "BepInEx"
+description = "The loader these mods need."
+version = "5.4.2305"
+url = "https://thunderstore.io/c/repo/p/BepInEx/BepInExPack/"
+path = "{game}/BepInEx/core/BepInEx.dll"
+required = true
+
+[tools.download]
+url = "https://ccdn.thunderstore.io/live/repository/packages/BepInEx-BepInExPack-5.4.2305.zip"
+sha256 = "f99b6302b6bdca5bab26f275c261cca448b29bbac34eaa5cbebb42c4246fb244"
+root = "BepInExPack"
+mod_type = "loader"
+
+[[sources]]
+provider = "api"
+file = "catalog.toml"
+
+[permissions]
+read = ["{game}"]
+write = []
+net = ["thunderstore.io", "ccdn.thunderstore.io", "gcdn.thunderstore.io"]
+exec = []

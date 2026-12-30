@@ -1,0 +1,134 @@
+schema = 1
+
+[game]
+id = "thesims4"
+name = "The Sims 4"
+short_name = "ts4"
+publisher = "Electronic Arts"
+category = "Simulation"
+author = "Modwake"
+version = "0.1.0"
+
+[stores]
+steam = "1222670"
+nexus = "thesims4"
+curseforge = "sims4"
+# EA app installs
+paths = ["{program_files}/EA Games/The Sims 4", "{program_files_x86}/Origin Games/The Sims 4"]
+registry = ["HKEY_LOCAL_MACHINE/SOFTWARE/Maxis/The Sims 4:Install Dir"]
+
+[launch]
+executable = "Game/Bin/TS4_x64.exe"
+required_files = ["Game/Bin/TS4_x64.exe"]
+
+# The user folder is translated with the game language: "The Sims 4",
+# "Les Sims 4", "Die Sims 4", "Los Sims 4", "De Sims 4"... The first one
+# that exists wins.
+[[paths]]
+id = "user"
+candidates = [
+  "{documents}/Electronic Arts/The Sims 4",
+  "{documents}/Electronic Arts/*Sims 4",
+  "{documents}/Electronic Arts/*Sims*4*",
+]
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 1222670.
+logo_position = { pinned_position = "BottomLeft", width_pct = 23.946124081317862, height_pct = 45.18764383167259 }
+
+[mods]
+directory = "{user}/Mods"
+layout = "folder"
+conflicts = "priority"
+# Loose files the Install mod button accepts, besides archives.
+extensions = ["package", "ts4script", "trayitem", "blueprint", "bpi", "hhi", "sgi", "householdbinary", "room", "rmi", "ion", "sfx", "midi"]
+ignore = ["Resource.cfg", "*.log", "*.txt"]
+# The game keeps thumbnails here and shows old ones after mods change.
+clear_cache = ["{user}/localthumbcache.package"]
+
+[[mods.file_types]]
+name = "Sims 4 packages (CC)"
+extensions = ["package"]
+
+[[mods.file_types]]
+name = "Script mods"
+extensions = ["ts4script"]
+
+[[mods.file_types]]
+name = "Tray files (lots, rooms, households)"
+extensions = ["trayitem", "blueprint", "bpi", "hhi", "sgi", "householdbinary", "room", "rmi", "ion", "sfx", "midi"]
+
+# Checked top to bottom; the first match wins.
+
+# Scripts load only one folder deep: Mods/<mod>/<file>.ts4script.
+[[mod_types]]
+id = "script"
+name = "Script mod"
+color = "accent"
+detect = ["**/*.ts4script"]
+root = "parent_of_match"
+install_to = "{user}/Mods/{mod}"
+
+[[mod_types.place]]
+files = ["**/*.{trayitem,blueprint,bpi,hhi,sgi,householdbinary,room,rmi,ion,sfx,midi}"]
+install_to = "{user}/Tray"
+
+# Packages load up to five folders deep, so their structure is kept.
+[[mod_types]]
+id = "package"
+name = "CC"
+color = "success"
+detect = ["**/*.package"]
+root = "as_is"
+install_to = "{user}/Mods/{mod}"
+
+[[mod_types.place]]
+files = ["**/*.{trayitem,blueprint,bpi,hhi,sgi,householdbinary,room,rmi,ion,sfx,midi}"]
+install_to = "{user}/Tray"
+
+# Gallery items go flat into Tray: the game does not read subfolders there.
+[[mod_types]]
+id = "tray"
+name = "Tray"
+color = "warning"
+detect = ["**/*.{trayitem,blueprint,bpi,hhi,sgi,householdbinary,room,rmi,ion,sfx,midi}"]
+root = "parent_of_match"
+install_to = "{user}/Tray"
+
+# Without it the game loads nothing from Mods. It writes its own, so this one
+# is only for when it is missing.
+[[ensure_files]]
+file = "{user}/Mods/Resource.cfg"
+content = """
+Priority 500
+PackedFile *.package
+PackedFile */*.package
+PackedFile */*/*.package
+PackedFile */*/*/*.package
+PackedFile */*/*/*/*.package
+PackedFile */*/*/*/*/*.package
+"""
+
+# Optional and reversible: the game turns mods off after every patch.
+[[ini]]
+file = "{user}/Options.ini"
+section = "options"
+set = { modsdisabled = "0", scriptmodsenabled = "1" }
+description = "Enable custom content and script mods"
+
+[script]
+entry = "main.rhai"
+
+[events]
+on_before_launch = [{ script = "check_mods" }]
+
+[permissions]
+read = ["{game}", "{user}"]
+write = ["{user}/Mods", "{user}/Tray", "{user}/Options.ini", "{user}/localthumbcache.package"]
+net = []
+exec = []

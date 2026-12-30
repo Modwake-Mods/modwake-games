@@ -1,0 +1,119 @@
+schema = 1
+
+[game]
+id = "fallout4"
+name = "Fallout 4"
+short_name = "fo4"
+publisher = "Bethesda Game Studios"
+category = "RPG"
+author = "Modwake"
+version = "0.1.0"
+
+[stores]
+steam = "377160"
+nexus = "fallout4"        # nxm:// links of this Nexus Mods domain install here
+curseforge = "f4"         # curseforge.com/f4
+gog = "1998527297"
+epic = "61d52ce4d09d41e48800c22784d13ae8"
+
+[launch]
+executable = "Fallout4.exe"
+required_files = ["Fallout4.exe", "Data/Fallout4.esm"]
+
+[[launch.alternatives]]
+id = "f4se"
+name = "F4SE"
+executable = "f4se_loader.exe"
+prefer_if_exists = true
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 377160.
+logo_position = { pinned_position = "BottomLeft", width_pct = 24.96499416569428, height_pct = 41.01876038945619 }
+
+[mods]
+directory = "Data"
+layout = "merge"
+conflicts = "priority"      # the mod with the highest priority wins
+installers = ["fomod"]      # XML installers only; C# ones are refused
+
+# Checked top to bottom; the first match wins.
+[[mod_types]]
+id = "f4se"
+detect = ["**/f4se_loader.exe"]
+root = "parent_of_match"
+install_to = "{game}"
+
+[[mod_types]]
+id = "data"
+detect = ["**/*.{esp,esm,esl,ba2}", "**/{Meshes,Textures,Materials,Scripts,Interface,F4SE,Sound,Music,Video,Strings,MCM,Vis,LODSettings,Programs,ShadersFX,Seq,Tools}/**"]
+root = "find_data_root"     # drops wrapper folders
+install_to = "{game}/Data"
+
+[plugins]
+provider = "bethesda"
+extensions = ["esm", "esp", "esl"]
+list_file = "{local_appdata}/Fallout4/plugins.txt"
+active_prefix = "*"
+max_full = 255
+max_light = 4096
+check_masters = true
+# Creation Club content, listed by the game.
+implicit_file = "{game}/Fallout4.ccc"
+# The game always loads these, in this order. They are not in plugins.txt.
+implicit = [
+  "Fallout4.esm",
+  "DLCRobot.esm",
+  "DLCworkshop01.esm",
+  "DLCCoast.esm",
+  "DLCworkshop02.esm",
+  "DLCworkshop03.esm",
+  "DLCNukaWorld.esm",
+  "DLCUltraHighResolution.esm",
+]
+
+# Sorts with libloot, built into Modwake, and the community rules. The
+# masterlist is downloaded and cached.
+[plugins.sort]
+provider = "loot"
+mode = "suggest"            # shows the changes before applying them
+game = "Fallout4"
+masterlist = "https://raw.githubusercontent.com/loot/fallout4/v0.29/masterlist.yaml"
+prelude = "https://raw.githubusercontent.com/loot/prelude/v0.29/prelude.yaml"
+
+# Optional and reversible: makes the game load loose files. Some users
+# report crashes with it since the Next Gen update.
+[[ini]]
+file = "{documents}/My Games/Fallout4/Fallout4Custom.ini"
+section = "Archive"
+set = { bInvalidateOlderFiles = "1", sResourceDataDirsFinal = "" }
+description = "Load loose files (textures, meshes) from mods"
+
+[[tools]]
+id = "f4se"
+name = "F4SE"
+description = "Fallout 4 Script Extender. Many mods need it."
+url = "https://f4se.silverlock.org"
+path = "{game}/f4se_loader.exe"
+launchable = true
+recommended = true
+projects = { nexus = "42147" }
+
+[script]
+entry = "main.rhai"
+
+[events]
+on_before_launch = [
+  { action = "check_plugins" },
+  { script = "check_f4se" },
+]
+
+[permissions]
+read = ["{game}"]
+write = []
+net = ["raw.githubusercontent.com"]  # LOOT masterlist
+exec = []

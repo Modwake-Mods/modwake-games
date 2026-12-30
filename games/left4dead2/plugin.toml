@@ -1,0 +1,73 @@
+schema = 1
+
+[game]
+id = "left4dead2"
+name = "Left 4 Dead 2"
+short_name = "l4d2"
+publisher = "Valve"
+category = "Shooter"
+author = "Modwake"
+version = "0.1.0"
+
+[stores]
+steam = "550"
+gamebanana = "3456"
+workshop = true
+
+[launch]
+executable = "left4dead2.exe"
+required_files = ["left4dead2.exe", "left4dead2/gameinfo.txt"]
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 550.
+logo_position = { pinned_position = "BottomLeft", width_pct = 35, height_pct = 83 }
+
+[mods]
+directory = "left4dead2/addons"
+layout = "merge"
+conflicts = "priority"
+extensions = ["vpk"]
+# Steam keeps the subscribed Workshop items here.
+ignore = ["workshop"]
+# Notes and screenshots that come with the addons. They are not for the game.
+exclude = ["**/*.{txt,md,url,jpg,jpeg,png,webp,gif}"]
+
+[[mods.file_types]]
+name = "Left 4 Dead 2 addons"
+extensions = ["vpk"]
+
+# Checked top to bottom; the first match wins.
+
+# The game only reads the addons at the top of the folder, and many archives
+# keep them inside others.
+[[mod_types]]
+id = "addon"
+name = "Addon"
+color = "accent"
+detect = ["**/*.vpk"]
+root = "as_is"
+install_to = "{game}/left4dead2/addons"
+
+[[mod_types.place]]
+files = ["**/*.vpk"]
+install_to = "{game}/left4dead2/addons"
+
+# Loose files, which replace the ones packed in the game.
+[[mod_types]]
+id = "files"
+name = "Loose files"
+color = "warning"
+detect = ["**/{materials,models,sound,particles}/**"]
+root = "find_data_root"
+install_to = "{game}/left4dead2"
+
+[permissions]
+read = ["{game}"]
+write = []
+net = []
+exec = []

@@ -1,0 +1,97 @@
+schema = 1
+
+[game]
+id = "peak"
+name = "PEAK"
+short_name = "peak"
+publisher = "Landfall"
+category = "Adventure"
+author = "Modwake"
+version = "0.1.1"
+
+[stores]
+steam = "3527290"
+nexus = "peak"
+
+[launch]
+executable = "PEAK.exe"
+required_files = ["PEAK.exe", "PEAK_Data"]
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 3527290.
+logo_position = { pinned_position = "BottomLeft", width_pct = 69.09196740395808, height_pct = 52.27974352885299 }
+
+[mods]
+directory = "BepInEx/plugins"
+layout = "merge"
+conflicts = "priority"
+extensions = ["dll"]
+# Every Thunderstore package brings these. They are not for the game.
+exclude = ["manifest.json", "icon.png", "README.md", "CHANGELOG.md", "LICENSE*"]
+
+[[mods.file_types]]
+name = "BepInEx plugins"
+extensions = ["dll"]
+
+[mods.metadata]
+file = "manifest.json"
+format = "json"
+fields = { name = "name", version = "version_number", description = "description" }
+
+# Checked top to bottom; the first match wins.
+
+[[mod_types]]
+id = "loader"
+name = "BepInEx"
+color = "accent"
+detect = ["**/winhttp.dll"]
+root = "parent_of_match"
+install_to = "{game}"
+
+[[mod_types]]
+id = "game"
+detect = ["**/BepInEx/**"]
+root = "find_data_root"
+install_to = "{game}"
+
+[[mod_types]]
+id = "bepinex"
+detect = ["**/{plugins,patchers,config,core,monomod}/**"]
+root = "find_data_root"
+install_to = "{game}/BepInEx"
+
+[[mod_types]]
+id = "plugin"
+detect = ["**/*.dll"]
+root = "as_is"
+install_to = "{game}/BepInEx/plugins/{mod}"
+
+[[tools]]
+id = "bepinexpack-peak"
+name = "BepInEx"
+description = "The loader these mods need."
+version = "5.4.75301"
+url = "https://thunderstore.io/c/peak/p/BepInEx/BepInExPack_PEAK/"
+path = "{game}/BepInEx/core/BepInEx.dll"
+required = true
+
+[tools.download]
+url = "https://ccdn.thunderstore.io/live/repository/packages/BepInEx-BepInExPack_PEAK-5.4.75301.zip"
+sha256 = "a71432613ab0b2f560046bc341d949c9d853b4f5d5223ab5e7f2ef1f113522e7"
+root = "BepInExPack_PEAK"
+mod_type = "loader"
+
+[[sources]]
+provider = "api"
+file = "catalog.toml"
+
+[permissions]
+read = ["{game}"]
+write = []
+net = ["thunderstore.io", "ccdn.thunderstore.io", "gcdn.thunderstore.io"]
+exec = []

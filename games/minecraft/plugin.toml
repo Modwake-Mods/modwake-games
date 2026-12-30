@@ -1,0 +1,420 @@
+schema = 1
+
+[game]
+id = "minecraft"
+name = "Minecraft"
+short_name = "mc"
+publisher = "Mojang Studios"
+category = "Sandbox"
+author = "Modwake"
+version = "0.1.0"
+
+# Java Edition lives in .minecraft; it is not in a store Modwake reads.
+# CurseForge "Install" links name Minecraft as game 432.
+[stores]
+paths = ["{appdata}/.minecraft"]
+curseforge = "432"
+nexus = "minecraft"
+
+[launch]
+executable = "{program_files_x86}/Minecraft Launcher/MinecraftLauncher.exe"
+required_files = ["launcher_profiles.json"]
+
+# Instances made by other launchers are played from those launchers.
+[[launch.alternatives]]
+id = "curseforge"
+name = "CurseForge"
+executable = "{local_appdata}/Programs/CurseForge Windows/CurseForge.exe"
+platforms = ["windows"]
+
+[[launch.alternatives]]
+id = "prism"
+name = "Prism Launcher"
+executable = "{local_appdata}/Programs/PrismLauncher/prismlauncher.exe"
+args = ["--launch", "{instance}"]
+platforms = ["windows"]
+
+[[launch.alternatives]]
+id = "modrinth"
+name = "Modrinth App"
+executable = "{local_appdata}/Modrinth App/Modrinth App.exe"
+platforms = ["windows"]
+
+# Every launcher (official or not) plays a game folder: an instance. Modwake
+# finds the instances of the launchers below and keeps one mods profile for
+# each; "Add instance folder" covers any other launcher.
+[instances]
+default_name = "Minecraft Launcher (.minecraft)"
+# Quilt runs Fabric mods too.
+compatible = { quilt = ["fabric"] }
+
+[[instances.sources]]
+launcher = "CurseForge"
+folders = ["{home}/curseforge/minecraft/Instances/*"]
+file = "minecraftinstance.json"
+fields = { name = "name", version = "gameVersion", loader = "baseModLoader.name" }
+launch = "curseforge"
+# CurseForge syncs the mods folder of its instances itself.
+managed = true
+
+[[instances.sources]]
+launcher = "Prism Launcher"
+folders = ["{appdata}/PrismLauncher/instances/*"]
+file = "instance.cfg"
+format = "ini"
+fields = { name = "name" }
+game_dir = ".minecraft"
+launch = "prism"
+
+[[instances.sources]]
+launcher = "Modrinth App"
+folders = ["{appdata}/ModrinthApp/profiles/*"]
+file = "profile.json"
+fields = { name = "metadata.name", version = "metadata.game_version", loader = "metadata.loader", loader_version = "metadata.loader_version.id" }
+launch = "modrinth"
+managed = true
+
+# Profiles of the official launcher and of launchers that share its file,
+# when they point at their own game folder.
+[[instances.sources]]
+launcher = "Minecraft Launcher"
+list = "{appdata}/.minecraft/launcher_profiles.json"
+entries = "profiles"
+fields = { name = "name", version = "lastVersionId", path = "gameDir" }
+
+# Bedrock Edition keeps packs here. Since 1.21.120 it moved out of the
+# Microsoft Store sandbox.
+[[paths]]
+id = "bedrock"
+candidates = [
+  "{appdata}/Minecraft Bedrock/Users/Shared/games/com.mojang",
+  "{local_appdata}/Packages/Microsoft.MinecraftUWP_8wekyb3d8bbwe/LocalState/games/com.mojang",
+]
+
+[media]
+icon = "media/game.ico"
+library = "media/library.webp"
+banner = "media/hero.webp"
+header = "media/header.webp"
+logo = "media/logo.webp"
+logo_position = { pinned_position = "BottomLeft", width_pct = 24.96499416569428, height_pct = 41.01876038945619 }
+
+
+[mods]
+directory = "mods"
+layout = "merge"             # jars sit directly in .minecraft/mods
+conflicts = "priority"
+extensions = ["jar"]
+# Jars are zips: mod type patterns see inside them (mods.jar/fabric.mod.json).
+inspect = ["jar"]
+
+[[mods.file_types]]
+name = "Java mods"
+extensions = ["jar"]
+
+# What a mod is comes from the jar itself: each loader keeps its own
+# manifest inside it. Every loader reads .minecraft/mods, so the type only
+# labels the mod; nothing is asked. Quilt loads Fabric mods too, so a jar
+# with both manifests is labelled Quilt only when it has quilt.mod.json, and
+# NeoForge comes before Forge because NeoForge jars may also ship mods.toml.
+[[mod_types]]
+id = "quilt"
+name = "Quilt"
+color = "#c796f9"
+detect = ["**/*.jar/quilt.mod.json"]
+root = "parent_of_match"
+install_to = "{game}/mods"
+
+[[mod_types]]
+id = "fabric"
+name = "Fabric"
+color = "#dbb69b"
+detect = ["**/*.jar/fabric.mod.json"]
+root = "parent_of_match"
+install_to = "{game}/mods"
+
+[[mod_types]]
+id = "neoforge"
+name = "NeoForge"
+color = "#f99e6b"
+detect = ["**/*.jar/META-INF/neoforge.mods.toml"]
+root = "parent_of_match"
+install_to = "{game}/mods"
+
+[[mod_types]]
+id = "forge"
+name = "Forge"
+color = "#959eef"
+detect = ["**/*.jar/META-INF/mods.toml", "**/*.jar/mcmod.info"]
+root = "parent_of_match"
+install_to = "{game}/mods"
+
+# Name, version, authors and icon, read from the manifest inside the jar.
+[[mods.metadata]]
+file = "*.jar/quilt.mod.json"
+format = "json"
+fields = { name = "quilt_loader.metadata.name", version = "quilt_loader.version", author = "quilt_loader.metadata.contributors", description = "quilt_loader.metadata.description", icon = "quilt_loader.metadata.icon" }
+
+[[mods.metadata]]
+file = "*.jar/fabric.mod.json"
+format = "json"
+fields = { name = "name", version = "version", author = "authors", description = "description", icon = "icon" }
+
+[[mods.metadata]]
+file = "*.jar/META-INF/neoforge.mods.toml"
+format = "toml"
+fields = { name = "mods.displayName", version = "mods.version", author = "mods.authors", description = "mods.description", icon = "mods.logoFile" }
+
+[[mods.metadata]]
+file = "*.jar/META-INF/mods.toml"
+format = "toml"
+fields = { name = "mods.displayName", version = "mods.version", author = "mods.authors", description = "mods.description", icon = "mods.logoFile" }
+
+[[mods.metadata]]
+file = "*.jar/mcmod.info"
+format = "json"
+fields = { name = "name", version = "version", author = "authorList", description = "description", icon = "logoFile" }
+
+# Shader packs: Minecraft reads shaderpacks/<pack>/shaders/...
+[[mod_types]]
+id = "shaderpack"
+name = "Shader"
+color = "warning"
+detect = ["**/shaders/*.{fsh,vsh,csh,gsh,glsl}", "**/shaders/shaders.properties"]
+root = "parent_of_match"
+install_to = "{game}/shaderpacks/{mod}/shaders"
+
+[[mod_types]]
+id = "resourcepack"
+name = "Resource pack"
+color = "success"
+detect = ["**/pack.mcmeta"]
+root = "parent_of_match"
+install_to = "{game}/resourcepacks/{mod}"
+
+# Files of a modpack that are not mods (configs, options) keep their place
+# in the instance. Nothing is detected as this type: modpacks set it.
+[[mod_types]]
+id = "instance_files"
+name = "Instance files"
+color = "accent"
+detect = []
+root = "as_is"
+install_to = "{game}"
+
+# Bedrock packs only differ inside manifest.json, so Modwake asks which one.
+[[choices]]
+id = "bedrock"
+name = "Bedrock packs"
+description = "Unpacked Bedrock packs can be resource packs or behavior packs."
+
+[[mod_types]]
+id = "bedrock_resource"
+name = "Bedrock resources"
+color = "accent"
+choice = "bedrock"
+detect = ["**/manifest.json"]
+root = "parent_of_match"
+install_to = "{bedrock}/resource_packs/{mod}"
+
+[[mod_types]]
+id = "bedrock_behavior"
+name = "Bedrock behavior"
+color = "danger"
+choice = "bedrock"
+detect = ["**/manifest.json"]
+root = "parent_of_match"
+install_to = "{bedrock}/behavior_packs/{mod}"
+
+# Explore tab: search and install from Modrinth.
+# Modpacks (.mrpack) install into a new instance.
+[[sources]]
+provider = "modrinth"
+project_types = ["mod", "modpack", "resourcepack", "shader"]
+loaders = ["fabric", "neoforge", "forge", "quilt"]
+
+[permissions]
+read = [
+  "{game}",
+  "{bedrock}",
+  "{appdata}/.minecraft",
+  "{home}/curseforge/minecraft/Instances",
+  "{appdata}/PrismLauncher/instances",
+  "{appdata}/ModrinthApp/profiles",
+]
+write = ["{bedrock}/resource_packs", "{bedrock}/behavior_packs"]
+# Modrinth and the hosts modpacks may download from, and CurseForge.
+net = [
+  "api.modrinth.com",
+  "cdn.modrinth.com",
+  "github.com",
+  "raw.githubusercontent.com",
+  "gitlab.com",
+  "edge.forgecdn.net",
+  "mediafilez.forgecdn.net",
+  # Game and loader versions, and the loaders themselves.
+  "piston-meta.mojang.com",
+  "meta.fabricmc.net",
+  "meta.quiltmc.org",
+  "launcher-meta.modrinth.com",
+  "files.minecraftforge.net",
+  "maven.minecraftforge.net",
+  "maven.neoforged.net",
+]
+# Forge and NeoForge ship their own installer, which runs on Java.
+exec = ["java"]
+
+# Mod loaders Modwake installs by itself, as the official launcher's own
+# versions: the files go to .minecraft/versions and a launcher profile
+# points at the instance. Fabric and Quilt are plain files; Forge and
+# NeoForge run their official installer with Java.
+[game_versions]
+url = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
+items = "versions"
+version = "id"
+stable = "type"
+stable_value = "release"
+
+# Java is never downloaded. The official launcher brings its own, newest
+# first here, so that recent Forge and NeoForge versions find Java 21+.
+[[runtimes]]
+id = "java"
+name = "Java"
+candidates = [
+  "{appdata}/.minecraft/runtime/java-runtime-epsilon/windows-x64/java-runtime-epsilon/bin/java.exe",
+  "{local_appdata}/Packages/Microsoft.4297127D64EC6_8wekyb3d8bbwe/LocalCache/Local/runtime/java-runtime-epsilon/windows-x64/java-runtime-epsilon/bin/java.exe",
+  "{appdata}/.minecraft/runtime/java-runtime-delta/windows-x64/java-runtime-delta/bin/java.exe",
+  "{local_appdata}/Packages/Microsoft.4297127D64EC6_8wekyb3d8bbwe/LocalCache/Local/runtime/java-runtime-delta/windows-x64/java-runtime-delta/bin/java.exe",
+  "{appdata}/.minecraft/runtime/*/windows-x64/*/bin/java.exe",
+  "{local_appdata}/Packages/Microsoft.4297127D64EC6_8wekyb3d8bbwe/LocalCache/Local/runtime/*/windows-x64/*/bin/java.exe",
+  "{program_files}/Eclipse Adoptium/*/bin/java.exe",
+  "{program_files}/Microsoft/*/bin/java.exe",
+  "{program_files}/Java/*/bin/java.exe",
+]
+env = { JAVA_HOME = "bin/java.exe" }
+command = "java"
+missing = "Forge and NeoForge need Java to install. Start Minecraft once from the official Minecraft Launcher (it brings its own Java), then try again. Fabric and Quilt do not need it."
+
+# The profile the official launcher (and launchers that share its file)
+# shows. It starts the loader's version with the instance as game folder.
+[loader_profile]
+file = "{root}/launcher_profiles.json"
+key = "profiles/modwake-{instance_id}"
+
+[loader_profile.value]
+name = "{instance_name} ({loader_name})"
+type = "custom"
+lastVersionId = "{version_id}"
+gameDir = "{instance}"
+icon = "Furnace"
+
+[[loaders]]
+id = "fabric"
+name = "Fabric"
+description = "Light and quick to update: most mods for recent versions are made for it. Installs in seconds, without Java."
+recommended = true
+version_id = "fabric-loader-{loader_version}-{game_version}"
+installed = "{root}/versions/{version_id}/{version_id}.json"
+remove = ["{root}/versions/{version_id}"]
+
+[loaders.versions]
+url = "https://meta.fabricmc.net/v2/versions/loader/{game_version}"
+version = "loader/version"
+stable = "loader/stable"
+
+[[loaders.install]]
+create = "{root}/launcher_profiles.json"
+content = '{ "profiles": {} }'
+
+[[loaders.install]]
+fetch = "https://meta.fabricmc.net/v2/versions/loader/{game_version}/{loader_version}/profile/json"
+to = "{root}/versions/{version_id}/{version_id}.json"
+
+# Some launchers only list versions that have a jar.
+[[loaders.install]]
+create = "{root}/versions/{version_id}/{version_id}.jar"
+content = ""
+
+[[loaders]]
+id = "quilt"
+name = "Quilt"
+description = "A fork of Fabric that also runs most Fabric mods. Installs without Java."
+version_id = "quilt-loader-{loader_version}-{game_version}"
+installed = "{root}/versions/{version_id}/{version_id}.json"
+remove = ["{root}/versions/{version_id}"]
+
+[loaders.versions]
+url = "https://meta.quiltmc.org/v3/versions/loader/{game_version}"
+version = "loader/version"
+
+[[loaders.install]]
+create = "{root}/launcher_profiles.json"
+content = '{ "profiles": {} }'
+
+[[loaders.install]]
+fetch = "https://meta.quiltmc.org/v3/versions/loader/{game_version}/{loader_version}/profile/json"
+to = "{root}/versions/{version_id}/{version_id}.json"
+
+[[loaders.install]]
+create = "{root}/versions/{version_id}/{version_id}.jar"
+content = ""
+
+[[loaders]]
+id = "neoforge"
+name = "NeoForge"
+description = "Forge's successor, used by most large modpacks from 1.20.2 on. Its official installer runs with Java and takes a few minutes."
+version_id = "neoforge-{loader_version}"
+installed = "{root}/versions/{version_id}/{version_id}.json"
+remove = ["{root}/versions/{version_id}"]
+# NeoForge for 1.20.1 is published as Forge; use Forge there.
+unsupported = ["1.20.1"]
+
+[loaders.versions]
+url = "https://launcher-meta.modrinth.com/neo/v0/manifest.json"
+items = "gameVersions[id={game_version}]/loaders/*"
+version = "id"
+
+[[loaders.install]]
+create = "{root}/launcher_profiles.json"
+content = '{ "profiles": {} }'
+
+[[loaders.install]]
+fetch = "https://maven.neoforged.net/releases/net/neoforged/neoforge/{loader_version}/neoforge-{loader_version}-installer.jar"
+
+[[loaders.install]]
+run = "java"
+args = ["-jar", "{file}", "--installClient", "{root}"]
+
+[[loaders]]
+id = "forge"
+name = "Forge"
+description = "The oldest loader, with mods for almost every version. Its official installer runs with Java and takes a few minutes."
+version_id = "{game_version}-forge-{loader_version}"
+installed = "{root}/versions/{version_id}/{version_id}.json"
+remove = ["{root}/versions/{version_id}"]
+
+[loaders.versions]
+url = "https://launcher-meta.modrinth.com/forge/v0/manifest.json"
+items = "gameVersions[id={game_version}]/loaders/*"
+version = "id"
+
+[loaders.versions.recommended]
+url = "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json"
+path = "promos/{game_version}-recommended"
+
+[[loaders.install]]
+create = "{root}/launcher_profiles.json"
+content = '{ "profiles": {} }'
+
+[[loaders.install]]
+fetch = "https://maven.minecraftforge.net/net/minecraftforge/forge/{game_version}-{loader_version}/forge-{game_version}-{loader_version}-installer.jar"
+
+[[loaders.install]]
+run = "java"
+args = ["-jar", "{file}", "--installClient", "{root}"]
+
+# Double click on a .mrpack: the user turns it on in Manage game.
+[[file_associations]]
+extension = "mrpack"
+name = "Modrinth modpack"
+opens = "modpack"

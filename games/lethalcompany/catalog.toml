@@ -1,0 +1,69 @@
+# How Modwake reads Thunderstore. Public reads need no key.
+
+id = "thunderstore"
+name = "Thunderstore"
+
+sorts = [
+  { id = "most-downloaded", name = "Downloads" },
+  { id = "last-updated", name = "Recently updated" },
+  { id = "newest", name = "Newest" },
+  { id = "top-rated", name = "Rating" },
+]
+
+[search]
+url = "https://thunderstore.io/api/cyberstorm/listing/lethal-company/"
+# 659: modpacks, which only list other mods.
+params = { excluded_categories = "659" }
+text_param = "q"
+sort_param = "ordering"
+category_param = "included_categories"
+page_param = "page"
+limit_param = "page_size"
+max_limit = 20
+items = "results"
+total = "count"
+
+[search.fields]
+id = "{namespace}/{name}"
+slug = "name"
+title = "name"
+description = "description"
+author = "namespace"
+icon = "icon_url"
+downloads = "download_count"
+follows = "rating_count"
+updated = "last_updated"
+categories = ["categories.name"]
+url = "https://thunderstore.io/c/lethal-company/p/{namespace}/{name}/"
+
+[categories]
+url = "https://thunderstore.io/api/cyberstorm/community/lethal-company/filters/"
+items = "package_categories"
+id = "id"
+name = "name"
+
+[project]
+url = "https://thunderstore.io/api/cyberstorm/listing/lethal-company/{id}/"
+body_url = "https://thunderstore.io/api/cyberstorm/package/{id}/latest/readme/"
+body = "html"
+published = "package_created"
+member_name = "team.name"
+links = [
+  { label = "Website", url = "website_url" },
+  { label = "Mod page", url = "https://thunderstore.io/c/lethal-company/p/{namespace}/{name}/" },
+]
+
+[project.dependencies]
+items = "dependencies"
+id = "{namespace}/{name}"
+name = "name"
+url = "https://thunderstore.io/c/lethal-company/p/{namespace}/{name}/"
+
+[versions]
+url = "https://thunderstore.io/api/cyberstorm/package/{id}/versions/"
+unsorted = true
+id = "version_number"
+number = "version_number"
+published = "datetime_created"
+downloads = "download_count"
+download = "download_url"

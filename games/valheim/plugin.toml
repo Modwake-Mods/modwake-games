@@ -1,0 +1,98 @@
+schema = 1
+
+[game]
+id = "valheim"
+name = "Valheim"
+short_name = "valheim"
+publisher = "Iron Gate AB"
+category = "Survival"
+author = "Modwake"
+version = "0.1.1"
+
+[stores]
+steam = "892970"
+nexus = "valheim"
+curseforge = "valheim"
+
+[launch]
+executable = "valheim.exe"
+required_files = ["valheim.exe", "valheim_Data"]
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 892970.
+logo_position = { pinned_position = "BottomLeft", width_pct = 35.13709524447849, height_pct = 88.59427359560938 }
+
+[mods]
+directory = "BepInEx/plugins"
+layout = "merge"
+conflicts = "priority"
+extensions = ["dll"]
+# Every Thunderstore package brings these. They are not for the game.
+exclude = ["manifest.json", "icon.png", "README.md", "CHANGELOG.md", "LICENSE*"]
+
+[[mods.file_types]]
+name = "BepInEx plugins"
+extensions = ["dll"]
+
+[mods.metadata]
+file = "manifest.json"
+format = "json"
+fields = { name = "name", version = "version_number", description = "description" }
+
+# Checked top to bottom; the first match wins.
+
+[[mod_types]]
+id = "loader"
+name = "BepInEx"
+color = "accent"
+detect = ["**/winhttp.dll"]
+root = "parent_of_match"
+install_to = "{game}"
+
+[[mod_types]]
+id = "game"
+detect = ["**/BepInEx/**"]
+root = "find_data_root"
+install_to = "{game}"
+
+[[mod_types]]
+id = "bepinex"
+detect = ["**/{plugins,patchers,config,core,monomod}/**"]
+root = "find_data_root"
+install_to = "{game}/BepInEx"
+
+[[mod_types]]
+id = "plugin"
+detect = ["**/*.dll"]
+root = "as_is"
+install_to = "{game}/BepInEx/plugins/{mod}"
+
+[[tools]]
+id = "bepinexpack-valheim"
+name = "BepInEx"
+description = "The loader these mods need."
+version = "5.4.2360"
+url = "https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/"
+path = "{game}/BepInEx/core/BepInEx.dll"
+required = true
+
+[tools.download]
+url = "https://ccdn.thunderstore.io/live/repository/packages/denikson-BepInExPack_Valheim-5.4.2360.zip"
+sha256 = "6bca77b1016acfe0ffaebb6534c84b12ae8d12e5a96abbf59ec6e4526204fc6f"
+root = "BepInExPack_Valheim"
+mod_type = "loader"
+
+[[sources]]
+provider = "api"
+file = "catalog.toml"
+
+[permissions]
+read = ["{game}"]
+write = []
+net = ["thunderstore.io", "ccdn.thunderstore.io", "gcdn.thunderstore.io"]
+exec = []

@@ -1,0 +1,81 @@
+schema = 1
+
+[game]
+id = "sonsoftheforest"
+name = "Sons Of The Forest"
+short_name = "sotf"
+publisher = "Endnight Games"
+category = "Survival"
+author = "Modwake"
+version = "0.1.0"
+
+[stores]
+steam = "1326470"
+nexus = "sonsoftheforest"
+curseforge = "sons-of-the-forest"
+
+[launch]
+executable = "SonsOfTheForest.exe"
+required_files = ["SonsOfTheForest.exe", "SonsOfTheForest_Data"]
+
+[media]
+icon = "media/icon.jpg"
+library = "media/library.jpg"
+banner = "media/banner.jpg"
+header = "media/header.jpg"
+logo = "media/logo.png"
+# Steam's library_assets.logo_position for app 1326470.
+logo_position = { pinned_position = "BottomLeft", width_pct = 46.21155288822206, height_pct = 54.06846156890683 }
+
+# RedLoader mods are a DLL next to a folder of the same name:
+# Mods/Signs.dll and Mods/Signs/manifest.json, plus the mod's assets.
+[mods]
+directory = "Mods"
+layout = "merge"
+conflicts = "priority"
+
+[mods.metadata]
+file = "*/manifest.json"      # RedLoader manifest, in the folder next to the DLL
+format = "json"
+fields = { name = "name", version = "version", author = "author", description = "description" }
+
+# RedLoader itself, downloaded as a tool (below). It is linked into the game
+# folder like any mod, so removing it leaves the game as it was.
+[[mod_types]]
+id = "redloader"
+name = "RedLoader"
+color = "accent"
+detect = ["_Redloader/**", "doorstop_config.ini"]
+install_to = "{game}"
+
+[[mod_types]]
+id = "mod"
+detect = ["**/*.dll"]
+root = "parent_of_match"      # drops a Mods/ folder some archives add
+install_to = "{game}/Mods"
+
+# Explore searches SOTF Mods (https://sotf-mods.com). catalog.toml says how
+# its API answers map to Modwake's fields.
+[[sources]]
+provider = "api"
+file = "catalog.toml"
+
+[[tools]]
+id = "redloader"
+name = "RedLoader"
+description = "The mod loader Sons Of The Forest mods need. It loads them when the game starts, from the Steam button or from Modwake."
+version = "0.8.6"
+url = "https://github.com/ToniMacaroni/RedLoader"
+path = "{game}/_Redloader/info.json"
+required = true
+
+[tools.download]
+url = "https://github.com/ToniMacaroni/RedLoader/releases/download/0.8.6/Redloader.zip"
+sha256 = "1429bee2fe6a5b1b82bb06a447762b09e9faf077138966fbfe65c687123fd4eb"
+mod_type = "redloader"
+
+[permissions]
+read = ["{game}"]
+write = []
+net = ["github.com", "sotf-mods.com", "r2.sotf-mods.com"]
+exec = []
